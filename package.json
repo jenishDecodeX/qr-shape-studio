@@ -1,6 +1,6 @@
 {
   "name": "qr-shape-studio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "qr-code-styling with 21 extra QR dot shapes, 15 new finder (eye) shapes, a shape registry and scannability checks. Every shape scan-tested.",
   "keywords": [
     "qr",
