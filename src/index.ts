@@ -1,4 +1,4 @@
-export { QRCodePlus, toInnerOptions } from "./core/QRCodePlus";
+export { QRShapeStudio, toInnerOptions } from "./core/QRShapeStudio";
 export {
   STANDARD_DOT_TYPES,
   STANDARD_CORNER_SQUARE_TYPES,

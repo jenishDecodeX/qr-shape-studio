@@ -70,7 +70,7 @@ const innerOptions = (options: Options): Options => {
   return toInnerOptions(effective, planFor(effective));
 };
 
-export class QRCodePlus {
+export class QRShapeStudio {
   private _options: Options;
   private _inner?: Inner;
   private _container?: HTMLElement;
@@ -79,7 +79,7 @@ export class QRCodePlus {
   constructor(options: Options = {}) {
     if (typeof window === "undefined" && !options.jsdom) {
       throw new Error(
-        "QRCodePlus needs a browser. In SSR frameworks create it in an effect (e.g. useEffect), " +
+        "QRShapeStudio needs a browser. In SSR frameworks create it in an effect (e.g. useEffect), " +
           "or in Node.js pass the `jsdom` and `nodeCanvas` options."
       );
     }
@@ -101,7 +101,7 @@ export class QRCodePlus {
   }
 
   private get inner(): Inner {
-    if (!this._inner) throw new Error("QRCodePlus: this instance was destroyed.");
+    if (!this._inner) throw new Error("QRShapeStudio: this instance was destroyed.");
     return this._inner;
   }
 

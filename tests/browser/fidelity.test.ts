@@ -1,9 +1,9 @@
 /**
- * qr-code-plus must not change anything qr-code-styling already does. These tests render the same options
- * with plain qr-code-styling and with QRCodePlus and require pixel-identical PNG exports.
+ * qr-shape-studio must not change anything qr-code-styling already does. These tests render the same options
+ * with plain qr-code-styling and with QRShapeStudio and require pixel-identical PNG exports.
  *
  * The "forced custom" cases register shapes that draw exactly what the standard square does. That pushes
- * QRCodePlus through its full replace-and-repaint path, so module positions, finder positions,
+ * QRShapeStudio through its full replace-and-repaint path, so module positions, finder positions,
  * colour inheritance, gradients, logo hiding and `shape: "circle"` are all checked against the original.
  */
 import { resolve } from "node:path";
@@ -22,7 +22,7 @@ beforeAll(async () => {
   ({ browser, page } = await openPage());
   await page.addScriptTag({ path: resolve(__dirname, "../../node_modules/qr-code-styling/lib/qr-code-styling.js") });
   await page.evaluate(() => {
-    const lib = (window as any).QRCodePlusLib;
+    const lib = (window as any).QRShapeStudioLib;
     // Same geometry as qr-code-styling's square dot / square frame / square centre.
     lib.registerShape({ name: "test-square", category: "dot", draw: ({ x, y, size }: any) => `M${x} ${y}h${size}v${size}h${-size}Z` });
     lib.registerShape({
@@ -47,7 +47,7 @@ beforeAll(async () => {
     /** Number of pixels whose RGBA differs by more than `tol` in any channel. */
     (window as any).compare = async (plain: any, plus: any, tol = 0) => {
       const a = await pixels(new (window as any).QRCodeStyling(plain));
-      const b = await pixels(new lib.QRCodePlus(plus));
+      const b = await pixels(new lib.QRShapeStudio(plus));
       if (a.length !== b.length) return -1;
       let diff = 0;
       for (let i = 0; i < a.length; i += 4) {

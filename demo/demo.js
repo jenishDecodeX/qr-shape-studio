@@ -1,4 +1,4 @@
-const { QRCodePlus, getAvailableShapes } = window.QRCodePlusLib;
+const { QRShapeStudio, getAvailableShapes } = window.QRShapeStudioLib;
 const $ = (id) => document.getElementById(id);
 
 const state = { dot: "heart", frame: "rounded-square", centre: "circle", logo: undefined };
@@ -35,7 +35,7 @@ function options() {
 function render() {
   try {
     if (!qr) {
-      qr = new QRCodePlus(options());
+      qr = new QRShapeStudio(options());
       qr.append($("qr"));
     } else {
       qr.update(options());

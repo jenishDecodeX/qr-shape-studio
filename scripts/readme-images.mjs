@@ -30,13 +30,13 @@ await page.setContent(`<!doctype html><html><head><style>
   .tile svg { display: block; width: 150px; height: 150px; }
   .std code { color: #6b7280; }
 </style></head><body></body></html>`);
-await page.addScriptTag({ path: join(root, "dist/qr-code-plus.iife.js") });
+await page.addScriptTag({ path: join(root, "dist/qr-shape-studio.iife.js") });
 
 /** Renders one grid of tiles and screenshots it. */
 async function grid(file, cols, tiles) {
   await page.evaluate(
     async ([cols, tiles]) => {
-      const { QRCodePlus } = window.QRCodePlusLib;
+      const { QRShapeStudio } = window.QRShapeStudioLib;
       document.body.innerHTML = "";
       const g = document.createElement("div");
       g.className = "grid";
@@ -51,7 +51,7 @@ async function grid(file, cols, tiles) {
         label.textContent = t.label;
         tile.appendChild(label);
         g.appendChild(tile);
-        const qr = new QRCodePlus({ type: "svg", width: 150, height: 150, margin: 6, data: "https://qrcodechamp.com", qrOptions: { errorCorrectionLevel: "M" }, ...t.options });
+        const qr = new QRShapeStudio({ type: "svg", width: 150, height: 150, margin: 6, data: "https://qrcodechamp.com", qrOptions: { errorCorrectionLevel: "M" }, ...t.options });
         qr.append(box);
         await qr.getRawData("svg"); // wait for the drawing to finish
       }
@@ -62,7 +62,7 @@ async function grid(file, cols, tiles) {
   console.log("wrote", file);
 }
 
-const shapes = await page.evaluate(() => window.QRCodePlusLib.getAvailableShapes());
+const shapes = await page.evaluate(() => window.QRShapeStudioLib.getAvailableShapes());
 const of = (cat, src) => shapes.filter((s) => s.category === cat && (src ? s.source === src : s.source !== "qr-code-styling"));
 
 await grid("dots.png", 6, of("dot").map((s) => ({ label: s.name, options: { dotsOptions: { type: s.name, color: "#111827" } } })));

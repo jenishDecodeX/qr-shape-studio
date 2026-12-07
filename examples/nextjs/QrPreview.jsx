@@ -11,10 +11,10 @@ export default function QrPreview({ options }) {
 
   useEffect(() => {
     let cancelled = false;
-    import("qr-code-plus").then(({ QRCodePlus }) => {
+    import("qr-shape-studio").then(({ QRShapeStudio }) => {
       if (cancelled || !ref.current) return;
       if (!qr.current) {
-        qr.current = new QRCodePlus(options);
+        qr.current = new QRShapeStudio(options);
         qr.current.append(ref.current);
       } else {
         qr.current.update(options);
@@ -33,6 +33,6 @@ export default function QrPreview({ options }) {
 // Download from a button handler:
 //   await qr.current.download({ name: "my-qr", extension: "png" });
 // Swapping an existing qr-code-styling integration:
-//   - import QRCodeStyling from "qr-code-styling"  →  import { QRCodePlus } from "qr-code-plus"
-//   - new QRCodeStyling(opts)                      →  new QRCodePlus(opts)   (same options, same methods)
+//   - import QRCodeStyling from "qr-code-styling"  →  import { QRShapeStudio } from "qr-shape-studio"
+//   - new QRCodeStyling(opts)                      →  new QRShapeStudio(opts)   (same options, same methods)
 //   - saved configs keep working: standard shape names render exactly as before.

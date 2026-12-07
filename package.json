@@ -1,5 +1,5 @@
 {
-  "name": "qr-code-plus",
+  "name": "qr-shape-studio",
   "version": "0.1.0",
   "description": "qr-code-styling with 21 extra QR dot shapes, 15 new finder (eye) shapes, a shape registry and scannability checks. Every shape scan-tested.",
   "keywords": [
@@ -15,6 +15,9 @@
     "logo"
   ],
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jenishDecodeX/qr-code-plus.git"
@@ -41,8 +44,8 @@
     },
     "./package.json": "./package.json"
   },
-  "unpkg": "./dist/qr-code-plus.iife.js",
-  "jsdelivr": "./dist/qr-code-plus.iife.js",
+  "unpkg": "./dist/qr-shape-studio.iife.js",
+  "jsdelivr": "./dist/qr-shape-studio.iife.js",
   "files": [
     "dist",
     "README.md",
@@ -59,7 +62,7 @@
     "test:scan": "npm run build && vitest run tests/browser",
     "demo": "npm run build && node scripts/serve.mjs",
     "readme:images": "npm run build && node scripts/readme-images.mjs",
-    "prepublishOnly": "npm run typecheck && npm test"
+    "prepublishOnly": "npm test && npm run typecheck"
   },
   "peerDependencies": {
     "qr-code-styling": "^1.9.0"

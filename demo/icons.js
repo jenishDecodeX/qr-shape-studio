@@ -1,6 +1,6 @@
 // Shape icons drawn with the real shape renderers (shared by the playground and the gallery).
 (() => {
-const { getShape } = window.QRCodePlusLib;
+const { getShape } = window.QRShapeStudioLib;
 const NS = "http://www.w3.org/2000/svg";
 
 // A small module pattern so connected shapes show how they join.

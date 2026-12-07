@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>qr-code-plus: vanilla example</title>
-  <!-- After publishing: https://unpkg.com/qr-code-plus/dist/qr-code-plus.iife.js -->
-  <script src="../../dist/qr-code-plus.iife.js"></script>
+  <title>qr-shape-studio: vanilla example</title>
+  <!-- After publishing: https://unpkg.com/qr-shape-studio/dist/qr-shape-studio.iife.js -->
+  <script src="../../dist/qr-shape-studio.iife.js"></script>
 </head>
 <body>
 <main id="main-content">
@@ -12,8 +12,8 @@
   <button id="png" type="button">Download PNG</button>
 </main>
 <script>
-  const { QRCodePlus } = QRCodePlusLib;
-  const qr = new QRCodePlus({
+  const { QRShapeStudio } = QRShapeStudioLib;
+  const qr = new QRShapeStudio({
     data: "https://example.com",
     width: 320,
     height: 320,

@@ -74,7 +74,7 @@ export function compose(svg: SVGElement, options: Options, plan: ComposePlan): v
   const centres = findLayer(svg, SENTINEL.cornersDot);
   if (!defs || !dots || squares.length !== 3 || centres.length !== 3) {
     throw new Error(
-      "qr-code-plus: qr-code-styling produced an SVG layout this version does not recognise. " +
+      "qr-shape-studio: qr-code-styling produced an SVG layout this version does not recognise. " +
         "Check that the installed qr-code-styling version is supported (^1.9)."
     );
   }
@@ -136,7 +136,7 @@ export function compose(svg: SVGElement, options: Options, plan: ComposePlan): v
   squares.forEach((sq, i) => {
     const rotation = rotationOf(sq);
     const centre = centres.find((c) => Math.abs(c.x - 2 * dotSize - sq.x) < eps && Math.abs(c.y - 2 * dotSize - sq.y) < eps);
-    if (!centre) throw new Error("qr-code-plus: could not match finder centre to its frame.");
+    if (!centre) throw new Error("qr-shape-studio: could not match finder centre to its frame.");
 
     const framePaint = (name: string): Element =>
       hasPaint(cs) ? paint(name, cs, rotation, sq.x, sq.y, sq.size, sq.size) : dotsClip;
@@ -201,7 +201,7 @@ function drawDots(
     set.add(`${col},${row}`);
   });
   if (!modules.length && source.childElementCount) {
-    throw new Error("qr-code-plus: expected square modules from qr-code-styling, found other elements.");
+    throw new Error("qr-shape-studio: expected square modules from qr-code-styling, found other elements.");
   }
 
   for (const [col, row] of modules) {
@@ -246,7 +246,7 @@ export function planFor(options: Options): ComposePlan | undefined {
   const layer = (category: "dot" | "cornerSquare" | "cornerDot", type?: string): Layer => {
     if (!type || isStandardShape(category, type)) return {};
     const shape = getShape(category, type);
-    if (!shape) throw new Error(`qr-code-plus: unknown ${category} shape "${type}". See getAvailableShapes("${category}").`);
+    if (!shape) throw new Error(`qr-shape-studio: unknown ${category} shape "${type}". See getAvailableShapes("${category}").`);
     return { shape };
   };
   const plan: ComposePlan = {

@@ -4,7 +4,7 @@ import { chromium, type Browser, type Page } from "playwright-core";
 import jsQR from "jsqr";
 import { readBarcodes } from "zxing-wasm/reader";
 
-export const BUNDLE = resolve(__dirname, "../../dist/qr-code-plus.iife.js");
+export const BUNDLE = resolve(__dirname, "../../dist/qr-shape-studio.iife.js");
 
 /** CHROME_PATH, playwright's default, or the newest Chromium in the local ms-playwright cache. */
 function chromePath(): string | undefined {
@@ -37,8 +37,8 @@ export async function openPage(): Promise<{ browser: Browser; page: Page }> {
   await page.evaluate(() => {
     /** Render, export, then decode the exported file back to RGBA pixels (as a scanner would see it). */
     (window as any).renderCase = async (options: any, extension: string) => {
-      const { QRCodePlus } = (window as any).QRCodePlusLib;
-      const qr = new QRCodePlus(options);
+      const { QRShapeStudio } = (window as any).QRShapeStudioLib;
+      const qr = new QRShapeStudio(options);
       const blob: Blob = await qr.getRawData(extension);
       const bytes = new Uint8Array(await blob.arrayBuffer());
       const bitmap = await createImageBitmap(

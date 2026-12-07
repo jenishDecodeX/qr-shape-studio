@@ -1,6 +1,6 @@
 import qrcode from "qrcode-generator";
 import { describe, expect, it } from "vitest";
-import { toInnerOptions } from "../../src/core/QRCodePlus";
+import { toInnerOptions } from "../../src/core/QRShapeStudio";
 import { mergeDeep, utf8ByteString } from "../../src/core/options";
 import { effectiveOptions, planFor, SENTINEL } from "../../src/renderers/svg/compose";
 import { alignmentCentres } from "../../src/utils/alignment";

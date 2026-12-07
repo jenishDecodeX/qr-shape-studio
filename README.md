@@ -1,8 +1,8 @@
-# qr-code-plus
+# qr-shape-studio
 
 **More QR code shapes for [`qr-code-styling`](https://github.com/kozakdenys/qr-code-styling): 21 new dot shapes, 15 new finder (eye) shapes, your own shapes through a registry, and a scannability check. Every built-in shape is decoded back from exported files in an automated test suite.**
 
-![Examples of QR codes made with qr-code-plus](assets/readme/hero.png)
+![Examples of QR codes made with qr-shape-studio](assets/readme/hero.png)
 
 - ✅ **Real QR modules**, not decorations: each shape replaces the actual data module or finder pattern.
 - ✅ **Same API as qr-code-styling**: same options, same methods. Your existing configs render pixel-identically.
@@ -18,7 +18,7 @@
 - [Install](#install)
 - [Quick start](#quick-start)
 - [All shapes](#all-shapes)
-- [What qr-code-plus adds](#what-qr-code-plus-adds)
+- [What qr-shape-studio adds](#what-qr-shape-studio-adds)
 - [Options](#options)
 - [Methods](#methods)
 - [Custom shapes](#custom-shapes)
@@ -32,17 +32,17 @@
 ## Install
 
 ```bash
-npm install qr-code-plus qr-code-styling
+npm install qr-shape-studio qr-code-styling
 ```
 
 `qr-code-styling` (^1.9) is a peer dependency, so you keep control of its version.
 
-Without a bundler, use the browser build, which includes everything (global `QRCodePlusLib`):
+Without a bundler, use the browser build, which includes everything (global `QRShapeStudioLib`):
 
 ```html
-<script src="https://unpkg.com/qr-code-plus/dist/qr-code-plus.iife.js"></script>
+<script src="https://unpkg.com/qr-shape-studio/dist/qr-shape-studio.iife.js"></script>
 <script>
-  const qr = new QRCodePlusLib.QRCodePlus({ data: "https://example.com", dotsOptions: { type: "heart" } });
+  const qr = new QRShapeStudioLib.QRShapeStudio({ data: "https://example.com", dotsOptions: { type: "heart" } });
   qr.append(document.body);
 </script>
 ```
@@ -50,9 +50,9 @@ Without a bundler, use the browser build, which includes everything (global `QRC
 ## Quick start
 
 ```js
-import { QRCodePlus } from "qr-code-plus";
+import { QRShapeStudio } from "qr-shape-studio";
 
-const qr = new QRCodePlus({
+const qr = new QRShapeStudio({
   data: "https://example.com",
   width: 400,
   height: 400,
@@ -70,7 +70,7 @@ await qr.download({ name: "my-qr", extension: "png" });       // png | jpeg | we
 console.log(qr.getScannability());                            // { level: "good", issues: [], ... }
 ```
 
-Already using qr-code-styling? Replace `new QRCodeStyling(options)` with `new QRCodePlus(options)`. Nothing else changes.
+Already using qr-code-styling? Replace `new QRCodeStyling(options)` with `new QRShapeStudio(options)`. Nothing else changes.
 
 ## All shapes
 
@@ -112,9 +112,9 @@ Frame and centre are chosen independently, with one exception: the `diamond` fra
 
 `inpoint` / `outpoint` turn with their finder, so the sharp corner always points towards (or away from) the code's centre.
 
-## What qr-code-plus adds
+## What qr-shape-studio adds
 
-| | qr-code-styling | qr-code-plus |
+| | qr-code-styling | qr-shape-studio |
 |---|---|---|
 | Dot shapes | 6 | **27** (6 + 21) |
 | Finder frame shapes | 3 (+ dot types) | **11** (+ dot types) |
@@ -153,7 +153,7 @@ Everything from qr-code-styling works unchanged:
 
 Gradients: `{ type: "linear" | "radial", rotation?: radians, colorStops: [{ offset: 0, color: "#000" }, { offset: 1, color: "#00f" }] }`.
 
-Added by qr-code-plus:
+Added by qr-shape-studio:
 
 | Option | Default | Notes |
 |---|---|---|
@@ -166,7 +166,7 @@ When the dots use a new shape and the frame/centre `type` is unset, the finders 
 
 | Method | Description |
 |---|---|
-| `new QRCodePlus(options)` | Creates and renders. Throws a descriptive `Error` for unknown shape names. |
+| `new QRShapeStudio(options)` | Creates and renders. Throws a descriptive `Error` for unknown shape names. |
 | `update(options?)` | Deep-merges and re-renders (`undefined` clears a value, like qr-code-styling). |
 | `append(container)` | Inserts the canvas or SVG into a DOM element. |
 | `download({ name, extension })` | Saves `png`, `jpeg`, `webp` or `svg`. |
@@ -182,7 +182,7 @@ Standalone functions: `registerShape`, `unregisterShape`, `getAvailableShapes`, 
 ## Custom shapes
 
 ```js
-import { registerShape, unregisterShape, pen } from "qr-code-plus";
+import { registerShape, unregisterShape, pen } from "qr-shape-studio";
 
 registerShape({
   name: "my-plus",            // kebab-case, unique within its category
@@ -196,7 +196,7 @@ registerShape({
       .toString()
 });
 
-new QRCodePlus({ data: "hi", dotsOptions: { type: "my-plus" } });
+new QRShapeStudio({ data: "hi", dotsOptions: { type: "my-plus" } });
 unregisterShape("dot", "my-plus");
 ```
 
@@ -213,7 +213,7 @@ Keep each module's centre dark, because decoders sample there. Test new shapes o
 ## Scannability check
 
 ```js
-import { analyzeScannability } from "qr-code-plus";
+import { analyzeScannability } from "qr-shape-studio";
 
 analyzeScannability({ data: "https://example.com", image: "logo.png", qrOptions: { errorCorrectionLevel: "M" } });
 // {
@@ -238,13 +238,13 @@ It checks:
 
 ```jsx
 import { useEffect, useRef } from "react";
-import { QRCodePlus } from "qr-code-plus";
+import { QRShapeStudio } from "qr-shape-studio";
 
 export function QR({ options }) {          // pass a memoised options object
   const ref = useRef(null);
   const qr = useRef(null);
   useEffect(() => {
-    qr.current = new QRCodePlus(options);
+    qr.current = new QRShapeStudio(options);
     qr.current.append(ref.current);
     return () => qr.current.destroy();
   }, []);
@@ -253,16 +253,16 @@ export function QR({ options }) {          // pass a memoised options object
 }
 ```
 
-**Next.js.** Same as React, and load the package inside the effect so it stays out of the server bundle: `const { QRCodePlus } = await import("qr-code-plus")`. Importing it on the server is safe; constructing it there without `jsdom` throws a clear error. Full components: [`examples/react`](examples/react/QRCodePlusView.jsx), [`examples/nextjs`](examples/nextjs/QrPreview.jsx), [`examples/vanilla`](examples/vanilla/index.html).
+**Next.js.** Same as React, and load the package inside the effect so it stays out of the server bundle: `const { QRShapeStudio } = await import("qr-shape-studio")`. Importing it on the server is safe; constructing it there without `jsdom` throws a clear error. Full components: [`examples/react`](examples/react/QRShapeStudioView.jsx), [`examples/nextjs`](examples/nextjs/QrPreview.jsx), [`examples/vanilla`](examples/vanilla/index.html).
 
 **Node.js** (via qr-code-styling's jsdom support):
 
 ```js
 import { JSDOM } from "jsdom";
 import nodeCanvas from "canvas";          // needed for PNG/JPEG only
-import { QRCodePlus } from "qr-code-plus";
+import { QRShapeStudio } from "qr-shape-studio";
 
-const qr = new QRCodePlus({ jsdom: JSDOM, nodeCanvas, type: "svg", data: "hi", dotsOptions: { type: "heart" } });
+const qr = new QRShapeStudio({ jsdom: JSDOM, nodeCanvas, type: "svg", data: "hi", dotsOptions: { type: "heart" } });
 const svg = await qr.getRawData("svg");   // Buffer
 ```
 
@@ -290,15 +290,15 @@ A case passes only if the decoded text matches exactly.
 - **The one dot-shape miss** in each dot row is qr-code-styling's own `dots` type; every new shape passed.
 - **The remaining jsQR misses** are combinations of a new dot shape with a new frame. ZXing read all of them.
 - **Not counted above:** the 5 unsupported `diamond`-frame pairings, which don't scan and are reported as `risky` by the scannability check.
-- **Fidelity:** 13 more tests check that qr-code-plus output is pixel-identical to plain qr-code-styling wherever it should be.
+- **Fidelity:** 13 more tests check that qr-shape-studio output is pixel-identical to plain qr-code-styling wherever it should be.
 
 ## How it works
 
-qr-code-plus wraps qr-code-styling and doesn't fork it:
+qr-shape-studio wraps qr-code-styling and doesn't fork it:
 
 1. qr-code-styling still builds the matrix, lays out the modules, sizes and hides the logo, draws the background and round shape, and exports every format.
 2. For a layer that uses a new shape, it draws plain squares in a unique, fully transparent marker colour.
-3. In qr-code-styling's public `applyExtension` hook, qr-code-plus finds those layers in the finished SVG and reads module positions and finder geometry from them. It then draws the new shapes and repaints them with your colours and gradients, using qr-code-styling's own gradient code.
+3. In qr-code-styling's public `applyExtension` hook, qr-shape-studio finds those layers in the finished SVG and reads module positions and finder geometry from them. It then draws the new shapes and repaints them with your colours and gradients, using qr-code-styling's own gradient code.
 4. PNG, JPEG and WebP are rasterized from that SVG by qr-code-styling, so every format matches.
 
 With only standard shapes, your options pass straight through. Pixel-identity tests guard both paths.
@@ -320,7 +320,7 @@ Problems the scan tests found, now fixed:
 - The `diamond`, `star` and `heart` centres are rated `medium`: ZXing always read them, but jsQR missed them with some data and colour combinations.
 - qr-code-styling's own `dots` type fails ZXing at default settings. That's upstream behaviour, left unchanged.
 - In Node.js, PNG/JPEG export goes through qr-code-styling and node-canvas (not covered by these tests), and WebP isn't available.
-- The rendering hook relies on qr-code-styling 1.9's SVG structure, hence the `^1.9` peer range. If a future version changes it, qr-code-plus throws a clear error instead of drawing something wrong.
+- The rendering hook relies on qr-code-styling 1.9's SVG structure, hence the `^1.9` peer range. If a future version changes it, qr-shape-studio throws a clear error instead of drawing something wrong.
 
 ## Development
 

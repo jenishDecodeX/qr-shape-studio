@@ -1,16 +1,16 @@
 import { useEffect, useRef } from "react";
-import { QRCodePlus } from "qr-code-plus";
+import { QRShapeStudio } from "qr-shape-studio";
 
 /**
  * Creates the QR once, then calls update() when options change. Pass a memoised `options` object
  * (useMemo), otherwise every render re-draws.
  */
-export default function QRCodePlusView({ options, className }) {
+export default function QRShapeStudioView({ options, className }) {
   const ref = useRef(null);
   const qr = useRef(null);
 
   useEffect(() => {
-    qr.current = new QRCodePlus(options);
+    qr.current = new QRShapeStudio(options);
     qr.current.append(ref.current);
     return () => {
       qr.current?.destroy();
@@ -29,4 +29,4 @@ export default function QRCodePlusView({ options, className }) {
 
 // Usage:
 // const options = useMemo(() => ({ data: url, width: 300, height: 300, dotsOptions: { type: "hexagon" } }), [url]);
-// <QRCodePlusView options={options} />
+// <QRShapeStudioView options={options} />

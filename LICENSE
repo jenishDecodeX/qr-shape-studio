@@ -23,7 +23,7 @@ SOFTWARE.
 ---------------------------------------------------------------------------
 
 src/renderers/svg/paint.ts is ported from qr-code-styling (QRSVG._createColor),
-and the browser bundle dist/qr-code-plus.iife.js includes qr-code-styling and
+and the browser bundle dist/qr-shape-studio.iife.js includes qr-code-styling and
 qrcode-generator, under these licences:
 
 qr-code-styling — MIT License, Copyright (c) 2019 Denys Kozak

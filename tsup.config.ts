@@ -11,11 +11,11 @@ export default defineConfig([
     target: "es2019",
     external: ["qr-code-styling", "qrcode-generator"]
   },
-  // <script> build for CDNs, the demo and the browser tests: everything bundled, global `QRCodePlusLib`
+  // <script> build for CDNs, the demo and the browser tests: everything bundled, global `QRShapeStudioLib`
   {
-    entry: { "qr-code-plus.iife": "src/index.ts" },
+    entry: { "qr-shape-studio.iife": "src/index.ts" },
     format: ["iife"],
-    globalName: "QRCodePlusLib",
+    globalName: "QRShapeStudioLib",
     minify: true,
     sourcemap: true,
     target: "es2019",

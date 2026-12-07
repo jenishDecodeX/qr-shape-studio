@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>qr-code-plus shape gallery</title>
+  <title>qr-shape-studio shape gallery</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>qr-code-plus shape gallery</h1>
+  <h1>qr-shape-studio shape gallery</h1>
   <nav><a href="./">Playground</a><a href="gallery.html">Shape gallery</a></nav>
 </header>
 <main id="main-content">
@@ -25,12 +25,12 @@
   <h2>Finder centres</h2>
   <div class="gallery" id="centres"></div>
 </main>
-<script src="../dist/qr-code-plus.iife.js"></script>
+<script src="../dist/qr-shape-studio.iife.js"></script>
 <script src="../node_modules/jsqr/dist/jsQR.js"></script>
 <script src="../node_modules/zxing-wasm/dist/iife/reader/index.js"></script>
 <script src="icons.js"></script>
 <script>
-  const { QRCodePlus, getAvailableShapes, getShape } = window.QRCodePlusLib;
+  const { QRShapeStudio, getAvailableShapes, getShape } = window.QRShapeStudioLib;
   const DATA = "https://qrcodechamp.com/gallery";
   // Load the reader's WASM from node_modules instead of the default CDN.
   ZXingWASM.prepareZXingModule({ overrides: { locateFile: (path) => `../node_modules/zxing-wasm/dist/reader/${path}` } });
@@ -65,7 +65,7 @@
     document.getElementById(containerId).appendChild(card);
 
     // Rendered at 360 px and scaled down by CSS: jsQR struggles below ~300 px whatever the shape.
-    const qr = new QRCodePlus({ type: "svg", width: 360, height: 360, margin: 16, data: DATA, qrOptions: { errorCorrectionLevel: "M" }, ...opts });
+    const qr = new QRShapeStudio({ type: "svg", width: 360, height: 360, margin: 16, data: DATA, qrOptions: { errorCorrectionLevel: "M" }, ...opts });
     qr.append(holder);
     const live = await liveDecode(qr);
     const tested = info.source === "qr-code-styling" ? "upstream" : info.reliability ?? "untested";

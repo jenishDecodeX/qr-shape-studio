@@ -28,12 +28,12 @@ export interface DotsOptions extends Paint {
   /** qr-code-styling's own option: floor the module size to whole pixels (default true). */
   roundSize?: boolean;
   /**
-   * qr-code-plus: size of a custom shape inside its module, 0.5–1 (default 1).
+   * qr-shape-studio: size of a custom shape inside its module, 0.5–1 (default 1).
    * Ignored by the standard qr-code-styling types.
    */
   scale?: number;
   /**
-   * qr-code-plus: draw the 5×5 alignment patterns (QR version 2+) as plain squares when a custom shape
+   * qr-shape-studio: draw the 5×5 alignment patterns (QR version 2+) as plain squares when a custom shape
    * is used, so decoders can still find them. Default true.
    */
   squareAlignmentPatterns?: boolean;
