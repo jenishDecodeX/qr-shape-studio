@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1 (2026-12-07)
+
+- Package metadata only: repository, homepage and issue links now point to github.com/jenishDecodeX/qr-shape-studio. No code changes.
+
+## 0.1.0 (2026-12-07)
 
 First version.
 
