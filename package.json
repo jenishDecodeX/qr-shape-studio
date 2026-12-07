@@ -20,11 +20,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jenishDecodeX/qr-code-plus.git"
+    "url": "git+https://github.com/jenishDecodeX/qr-shape-studio.git"
   },
-  "homepage": "https://github.com/jenishDecodeX/qr-code-plus#readme",
+  "homepage": "https://github.com/jenishDecodeX/qr-shape-studio#readme",
   "bugs": {
-    "url": "https://github.com/jenishDecodeX/qr-code-plus/issues"
+    "url": "https://github.com/jenishDecodeX/qr-shape-studio/issues"
   },
   "type": "module",
   "sideEffects": false,
