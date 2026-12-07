@@ -1,4 +1,8 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "tsup";
+
+const { version } = JSON.parse(readFileSync("./package.json", "utf8"));
+const define = { __VERSION__: JSON.stringify(version) };
 
 export default defineConfig([
   // npm build: qr-code-styling stays an external peer dependency
@@ -9,7 +13,8 @@ export default defineConfig([
     sourcemap: true,
     clean: true,
     target: "es2019",
-    external: ["qr-code-styling", "qrcode-generator"]
+    external: ["qr-code-styling", "qrcode-generator"],
+    define
   },
   // <script> build for CDNs, the demo and the browser tests: everything bundled, global `QRShapeStudioLib`
   {
@@ -20,6 +25,7 @@ export default defineConfig([
     sourcemap: true,
     target: "es2019",
     noExternal: ["qr-code-styling", "qrcode-generator"],
-    outExtension: () => ({ js: ".js" })
+    outExtension: () => ({ js: ".js" }),
+    define
   }
 ]);
