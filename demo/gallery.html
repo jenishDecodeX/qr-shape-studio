@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>qr-code-plus shape gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>qr-code-plus shape gallery</h1>
+  <nav><a href="./">Playground</a><a href="gallery.html">Shape gallery</a></nav>
+</header>
+<main id="main-content">
+  <p class="note">
+    Every tile is a real QR code drawn by the package and decoded live in this page by two decoders:
+    <strong>ZXing</strong> (the engine behind many phone scanner apps) and <strong>jsQR</strong> (a strict pure-JS
+    decoder that even fails qr-code-styling's own <code>dots</code>). <strong>tested</strong> is the reliability
+    from the full test suite (docs/SCAN_RESULTS.md).
+  </p>
+  <h2>Dot shapes</h2>
+  <div class="gallery" id="dots"></div>
+  <h2>Finder frames</h2>
+  <div class="gallery" id="frames"></div>
+  <h2>Finder centres</h2>
+  <div class="gallery" id="centres"></div>
+</main>
+<script src="../dist/qr-code-plus.iife.js"></script>
+<script src="../node_modules/jsqr/dist/jsQR.js"></script>
+<script src="../node_modules/zxing-wasm/dist/iife/reader/index.js"></script>
+<script src="icons.js"></script>
+<script>
+  const { QRCodePlus, getAvailableShapes, getShape } = window.QRCodePlusLib;
+  const DATA = "https://qrcodechamp.com/gallery";
+  // Load the reader's WASM from node_modules instead of the default CDN.
+  ZXingWASM.prepareZXingModule({ overrides: { locateFile: (path) => `../node_modules/zxing-wasm/dist/reader/${path}` } });
+
+  async function liveDecode(qr) {
+    const blob = await qr.getRawData("png");
+    const bmp = await createImageBitmap(blob);
+    const pad = 30;
+    const c = new OffscreenCanvas(bmp.width + pad * 2, bmp.height + pad * 2);
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, pad, pad);
+    const img = ctx.getImageData(0, 0, c.width, c.height);
+    const jsqr = window.jsQR?.(img.data, img.width, img.height)?.data === DATA;
+    const res = await ZXingWASM.readBarcodes(img, { formats: ["QRCode"], tryHarder: true, maxNumberOfSymbols: 1 });
+    return { jsqr, zxing: res[0]?.text === DATA };
+  }
+
+  async function tile(containerId, category, info, opts) {
+    const card = document.createElement("div");
+    card.className = "card";
+    const holder = document.createElement("div");
+    holder.className = "qr";
+    card.appendChild(holder);
+    const label = document.createElement("div");
+    label.innerHTML = `<strong>${info.label}</strong> <code>${info.name}</code>`;
+    card.appendChild(label);
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    card.appendChild(meta);
+    document.getElementById(containerId).appendChild(card);
+
+    // Rendered at 360 px and scaled down by CSS: jsQR struggles below ~300 px whatever the shape.
+    const qr = new QRCodePlus({ type: "svg", width: 360, height: 360, margin: 16, data: DATA, qrOptions: { errorCorrectionLevel: "M" }, ...opts });
+    qr.append(holder);
+    const live = await liveDecode(qr);
+    const tested = info.source === "qr-code-styling" ? "upstream" : info.reliability ?? "untested";
+    meta.innerHTML =
+      `<span class="badge ${live.zxing ? "good" : "bad"}">ZXing ${live.zxing ? "✓" : "✗"}</span>` +
+      `<span class="badge ${live.jsqr ? "good" : "warning"}">jsQR ${live.jsqr ? "✓" : "✗"}</span>` +
+      `<span class="badge ${tested === "high" ? "good" : "warning"}">tested: ${tested}</span>`;
+    const compatible = getShape(category, info.name)?.compatibleCentres;
+    if (compatible) meta.insertAdjacentHTML("beforeend", `<span class="note">centres: ${compatible.join(", ")}</span>`);
+  }
+
+  (async () => {
+    for (const s of getAvailableShapes("dot")) await tile("dots", "dot", s, { dotsOptions: { type: s.name } });
+    for (const s of getAvailableShapes("cornerSquare")) await tile("frames", "cornerSquare", s, { cornersSquareOptions: { type: s.name, color: "#1d4ed8" } });
+    for (const s of getAvailableShapes("cornerDot")) await tile("centres", "cornerDot", s, { cornersDotOptions: { type: s.name, color: "#be123c" } });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>qr-code-plus: vanilla example</title>
+  <!-- After publishing: https://unpkg.com/qr-code-plus/dist/qr-code-plus.iife.js -->
+  <script src="../../dist/qr-code-plus.iife.js"></script>
+</head>
+<body>
+<main id="main-content">
+  <div id="qr"></div>
+  <button id="png" type="button">Download PNG</button>
+</main>
+<script>
+  const { QRCodePlus } = QRCodePlusLib;
+  const qr = new QRCodePlus({
+    data: "https://example.com",
+    width: 320,
+    height: 320,
+    margin: 20,
+    qrOptions: { errorCorrectionLevel: "Q" },
+    dotsOptions: { type: "heart", color: "#be123c" },
+    cornersSquareOptions: { type: "shield", color: "#111827" },
+    cornersDotOptions: { type: "circle", color: "#111827" }
+  });
+  qr.append(document.getElementById("qr"));
+  document.getElementById("png").onclick = () => qr.download({ name: "heart-qr", extension: "png" });
+  console.log(qr.getScannability());
+</script>
+</body>
+</html>

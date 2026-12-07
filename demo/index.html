@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>qr-code-plus playground</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>qr-code-plus playground</h1>
+  <nav><a href="./">Playground</a><a href="gallery.html">Shape gallery</a></nav>
+</header>
+<main id="main-content" class="layout">
+  <section class="preview" aria-label="Preview">
+    <div id="qr" aria-live="polite"></div>
+    <div class="downloads">
+      <button class="primary" data-ext="png">PNG</button>
+      <button class="primary" data-ext="jpeg">JPEG</button>
+      <button class="primary" data-ext="webp">WebP</button>
+      <button class="primary" data-ext="svg">SVG</button>
+    </div>
+    <div class="report" id="report"></div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <h2>Content</h2>
+      <div class="row">
+        <label>Data <input type="text" id="data" value="https://qrcodechamp.com"></label>
+        <label>Error correction
+          <select id="ecl"><option>L</option><option selected>M</option><option>Q</option><option>H</option></select>
+        </label>
+        <label>Size
+          <select id="size"><option>200</option><option>300</option><option selected>360</option><option>500</option><option>800</option></select>
+        </label>
+        <label>Margin (px) <input type="range" id="margin" min="0" max="60" value="16"></label>
+        <label>Frame
+          <select id="frameShape"><option value="square">Square</option><option value="circle">Circle</option></select>
+        </label>
+      </div>
+    </div>
+
+    <div class="panel"><h2>Dot shape</h2><div class="shapes" id="dot-shapes" role="group" aria-label="Dot shape"></div>
+      <div class="row" style="margin-top:12px"><label>Shape scale <input type="range" id="scale" min="0.6" max="1" step="0.05" value="1"></label></div>
+    </div>
+    <div class="panel"><h2>Finder frame</h2><div class="shapes" id="frame-shapes" role="group" aria-label="Finder frame shape"></div></div>
+    <div class="panel"><h2>Finder centre</h2><div class="shapes" id="centre-shapes" role="group" aria-label="Finder centre shape"></div></div>
+
+    <div class="panel">
+      <h2>Colours</h2>
+      <div class="row">
+        <label>Dots <input type="color" id="dotColor" value="#111827"></label>
+        <label>Frame <input type="color" id="frameColor" value="#111827"></label>
+        <label>Centre <input type="color" id="centreColor" value="#111827"></label>
+        <label>Background <input type="color" id="bgColor" value="#ffffff"></label>
+      </div>
+      <div class="row">
+        <label>Dot gradient
+          <select id="gradType"><option value="">None</option><option value="linear">Linear</option><option value="radial">Radial</option></select>
+        </label>
+        <label>Gradient end <input type="color" id="gradEnd" value="#2563eb"></label>
+        <label>Rotation (°) <input type="range" id="gradRot" min="0" max="360" value="45"></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Logo</h2>
+      <div class="row">
+        <label>Upload image <input type="file" id="logo" accept="image/*"></label>
+        <label>Logo size <input type="range" id="logoSize" min="0.1" max="0.5" step="0.05" value="0.3"></label>
+        <label>Logo margin <input type="range" id="logoMargin" min="0" max="12" value="4"></label>
+        <button class="primary" id="clearLogo" type="button">Remove logo</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../dist/qr-code-plus.iife.js"></script>
+<script src="icons.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

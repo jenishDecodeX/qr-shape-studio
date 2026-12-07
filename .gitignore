@@ -1,0 +1,40 @@
+# next.js
+/.next/
+
+# dependencies
+/node_modules
+
+# production
+/build
+/uploads
+/user-upload
+/file-share
+/docs
+
+# ignore assets
+# /public
+# /public/assets
+
+# Local env files
+.env
+.env.development
+.env.production
+
+# vercel
+.vercel
+
+ecosystem.config.js
+
+#sitemap.xml
+server.js
+
+# Claude Code (personal settings + tool-generated folders; shared config in .claude/ is committed)
+.claude/settings.local.json
+.cmem-projects/
+agent-transcripts/
+.agents/
+
+# package build / test output
+/dist
+/test-output
+*.tgz
