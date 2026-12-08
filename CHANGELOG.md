@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-08)
 
 - **No dependencies:** `qr-code-styling` (peer) and `qrcode-generator` are no longer installed. Both are now built in under `src/engine`, MIT: qr-code-styling 1.9.2 with local types in place of its `jsdom`/`canvas` type imports, and qrcode-generator 1.4.4 with an ES module export in place of its UMD wrapper. Install with `npm install qr-shape-studio` alone.
 - No API or output changes: options, methods, `ShapeInfo.source` values (`"qr-code-styling"` still marks the standard shapes) and rendering are the same. Pixel-identity tests against npm qr-code-styling 1.9.2 still pass, as does the full scan suite (398 tests).
