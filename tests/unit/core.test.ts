@@ -1,4 +1,4 @@
-import qrcode from "qrcode-generator";
+import qrcode from "../../src/engine/vendor/qrcode-generator.js";
 import { describe, expect, it } from "vitest";
 import { toInnerOptions } from "../../src/core/QRShapeStudio";
 import { mergeDeep, utf8ByteString } from "../../src/core/options";

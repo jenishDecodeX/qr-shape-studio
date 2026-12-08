@@ -22,9 +22,11 @@ SOFTWARE.
 
 ---------------------------------------------------------------------------
 
-src/renderers/svg/paint.ts is ported from qr-code-styling (QRSVG._createColor),
-and the browser bundle dist/qr-shape-studio.iife.js includes qr-code-styling and
-qrcode-generator, under these licences:
+src/engine/ is the source of qr-code-styling 1.9.2 (with its type imports from
+jsdom and canvas replaced by local types), src/renderers/svg/paint.ts is ported
+from it (QRSVG._createColor). src/engine/vendor/qrcode-generator.js is
+qrcode-generator 1.4.4 (UMD wrapper replaced by an ES module export). Every
+build in dist/ includes both. Licences:
 
 qr-code-styling — MIT License, Copyright (c) 2019 Denys Kozak
 qrcode-generator — MIT License, Copyright (c) 2009 Kazuhiko Arase

@@ -1,7 +1,7 @@
 {
   "name": "qr-shape-studio",
   "version": "0.1.1",
-  "description": "qr-code-styling with 21 extra QR dot shapes, 15 new finder (eye) shapes, a shape registry and scannability checks. Every shape scan-tested.",
+  "description": "Standalone styled QR code renderer (qr-code-styling compatible API, no peer dependencies) with 21 extra QR dot shapes, 15 new finder (eye) shapes, a shape registry and scannability checks. Every shape scan-tested.",
   "keywords": [
     "qr",
     "qrcode",
@@ -63,12 +63,6 @@
     "demo": "npm run build && node scripts/serve.mjs",
     "readme:images": "npm run build && node scripts/readme-images.mjs",
     "prepublishOnly": "npm test && npm run typecheck"
-  },
-  "peerDependencies": {
-    "qr-code-styling": "^1.9.0"
-  },
-  "dependencies": {
-    "qrcode-generator": "^1.4.4"
   },
   "devDependencies": {
     "@types/jsdom": "^30.0.0",

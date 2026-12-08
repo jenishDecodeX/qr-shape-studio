@@ -1,4 +1,4 @@
-import qrcode from "qrcode-generator";
+import qrcode from "../engine/vendor/qrcode-generator.js";
 import { needsUtf8, utf8ByteString, type ErrorCorrectionLevel, type Options, type Paint } from "../core/options";
 import { effectiveOptions } from "../renderers/svg/compose";
 import { getShape, isStandardShape } from "../shapes/registry";

@@ -1,11 +1,11 @@
 # qr-shape-studio
 
-**More QR code shapes for [`qr-code-styling`](https://github.com/kozakdenys/qr-code-styling): 21 new dot shapes, 15 new finder (eye) shapes, your own shapes through a registry, and a scannability check. Every built-in shape is decoded back from exported files in an automated test suite.**
+**A standalone styled QR code renderer with the [`qr-code-styling`](https://github.com/kozakdenys/qr-code-styling) API and more shapes: 21 new dot shapes, 15 new finder (eye) shapes, your own shapes through a registry, and a scannability check. Every built-in shape is decoded back from exported files in an automated test suite.**
 
 ![Examples of QR codes made with qr-shape-studio](assets/readme/hero.png)
 
 - ✅ **Real QR modules**, not decorations: each shape replaces the actual data module or finder pattern.
-- ✅ **Same API as qr-code-styling**: same options, same methods. Your existing configs render pixel-identically.
+- ✅ **Same API as qr-code-styling, no peer dependency**: same options, same methods, and your existing configs render pixel for pixel the same. The renderer ships inside the package, so you don't install qr-code-styling.
 - ✅ **All export formats**: SVG, PNG, JPEG and WebP; colours, linear/radial gradients, logos, margins, round QR.
 - ✅ **Scan-tested**: 324 exported images decoded by two independent decoders ([results](#scan-test-results)).
 - ✅ **Extensible**: register your own dot, frame or centre shapes with one function.
@@ -32,10 +32,10 @@
 ## Install
 
 ```bash
-npm install qr-shape-studio qr-code-styling
+npm install qr-shape-studio
 ```
 
-`qr-code-styling` (^1.9) is a peer dependency, so you keep control of its version.
+That is all: the package has **no dependencies**. The qr-code-styling 1.9.2 renderer and the qrcode-generator 1.4.4 encoder are built in, so you don't install either of them.
 
 Without a bundler, use the browser build, which includes everything (global `QRShapeStudioLib`):
 
@@ -70,7 +70,7 @@ await qr.download({ name: "my-qr", extension: "png" });       // png | jpeg | we
 console.log(qr.getScannability());                            // { level: "good", issues: [], ... }
 ```
 
-Already using qr-code-styling? Replace `new QRCodeStyling(options)` with `new QRShapeStudio(options)`. Nothing else changes.
+Already using qr-code-styling? Replace `new QRCodeStyling(options)` with `new QRShapeStudio(options)`. Nothing else changes, and you can then uninstall qr-code-styling.
 
 ## All shapes
 
@@ -255,7 +255,7 @@ export function QR({ options }) {          // pass a memoised options object
 
 **Next.js.** Same as React, and load the package inside the effect so it stays out of the server bundle: `const { QRShapeStudio } = await import("qr-shape-studio")`. Importing it on the server is safe; constructing it there without `jsdom` throws a clear error. Full components: [`examples/react`](examples/react/QRShapeStudioView.jsx), [`examples/nextjs`](examples/nextjs/QrPreview.jsx), [`examples/vanilla`](examples/vanilla/index.html).
 
-**Node.js** (via qr-code-styling's jsdom support):
+**Node.js** (pass your own `jsdom`, and `canvas` for raster formats):
 
 ```js
 import { JSDOM } from "jsdom";
@@ -294,12 +294,12 @@ A case passes only if the decoded text matches exactly.
 
 ## How it works
 
-qr-shape-studio wraps qr-code-styling and doesn't fork it:
+qr-shape-studio contains its own copy of qr-code-styling 1.9.2's renderer and of the qrcode-generator 1.4.4 encoder (`src/engine`, both MIT; the only changes are local types in place of the `jsdom`/`canvas` type imports, and an ES module export for qrcode-generator). The shape layer sits on top of it:
 
-1. qr-code-styling still builds the matrix, lays out the modules, sizes and hides the logo, draws the background and round shape, and exports every format.
+1. The engine builds the matrix, lays out the modules, sizes and hides the logo, draws the background and round shape, and exports every format.
 2. For a layer that uses a new shape, it draws plain squares in a unique, fully transparent marker colour.
-3. In qr-code-styling's public `applyExtension` hook, qr-shape-studio finds those layers in the finished SVG and reads module positions and finder geometry from them. It then draws the new shapes and repaints them with your colours and gradients, using qr-code-styling's own gradient code.
-4. PNG, JPEG and WebP are rasterized from that SVG by qr-code-styling, so every format matches.
+3. In the engine's `applyExtension` hook, qr-shape-studio finds those layers in the finished SVG and reads module positions and finder geometry from them. It then draws the new shapes and repaints them with your colours and gradients, using the engine's own gradient code.
+4. PNG, JPEG and WebP are rasterized from that SVG by the engine, so every format matches.
 
 With only standard shapes, your options pass straight through. Pixel-identity tests guard both paths.
 
@@ -319,8 +319,8 @@ Problems the scan tests found, now fixed:
 - The `diamond` frame works only with the `diamond`, `dot`, `circle` and `star` centres.
 - The `diamond`, `star` and `heart` centres are rated `medium`: ZXing always read them, but jsQR missed them with some data and colour combinations.
 - qr-code-styling's own `dots` type fails ZXing at default settings. That's upstream behaviour, left unchanged.
-- In Node.js, PNG/JPEG export goes through qr-code-styling and node-canvas (not covered by these tests), and WebP isn't available.
-- The rendering hook relies on qr-code-styling 1.9's SVG structure, hence the `^1.9` peer range. If a future version changes it, qr-shape-studio throws a clear error instead of drawing something wrong.
+- In Node.js, PNG/JPEG export goes through the engine and node-canvas (not covered by these tests), and WebP isn't available.
+- The engine is pinned to qr-code-styling 1.9.2's code. Fixes made upstream later don't reach this package on their own; they have to be copied into `src/engine`, and the fidelity tests show whether output still matches.
 
 ## Development
 
@@ -346,4 +346,4 @@ Browser tests use `playwright-core` with a locally installed Chromium: set `CHRO
 
 ## Licence
 
-MIT © QRCodeChamp. Includes code ported from qr-code-styling (MIT, Denys Kozak). See [LICENSE](LICENSE).
+MIT © QRCodeChamp. Includes qr-code-styling 1.9.2 (MIT, Denys Kozak) and qrcode-generator 1.4.4 (MIT, Kazuhiko Arase) in `src/engine`. See [LICENSE](LICENSE).

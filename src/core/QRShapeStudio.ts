@@ -1,4 +1,5 @@
-import QRCodeStylingImport from "qr-code-styling";
+// qr-code-styling, kept inside this package (src/engine). Can't be swapped for another installed copy.
+import QRCodeStylingEngine from "../engine/core/QRCodeStyling";
 import { compose, effectiveOptions, planFor, SENTINEL, type ComposePlan } from "../renderers/svg/compose";
 import { getAvailableShapes } from "../shapes/registry";
 import type { ShapeInfo } from "../shapes/types";
@@ -14,7 +15,7 @@ import {
   type ShapeCategory
 } from "./options";
 
-/** The bits of qr-code-styling we call: all public methods. */
+/** The engine methods we call: all public methods. */
 interface Inner {
   update(options?: unknown): void;
   append(container?: HTMLElement): void;
@@ -24,9 +25,7 @@ interface Inner {
 }
 type InnerCtor = new (options?: unknown) => Inner;
 
-// qr-code-styling ships a UMD bundle: unwrap `.default` when a loader adds one.
-const QRCodeStyling: InnerCtor =
-  ((QRCodeStylingImport as unknown as { default?: InnerCtor }).default ?? QRCodeStylingImport) as unknown as InnerCtor;
+const QRCodeStyling = QRCodeStylingEngine as unknown as InnerCtor;
 
 /**
  * Translate user options to qr-code-styling options. With no custom shapes it is a straight pass-through.

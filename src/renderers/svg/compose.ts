@@ -74,8 +74,7 @@ export function compose(svg: SVGElement, options: Options, plan: ComposePlan): v
   const centres = findLayer(svg, SENTINEL.cornersDot);
   if (!defs || !dots || squares.length !== 3 || centres.length !== 3) {
     throw new Error(
-      "qr-shape-studio: qr-code-styling produced an SVG layout this version does not recognise. " +
-        "Check that the installed qr-code-styling version is supported (^1.9)."
+      "qr-shape-studio: the rendering engine produced an SVG layout the shape composer does not recognise."
     );
   }
 
