@@ -1,6 +1,6 @@
 {
   "name": "qr-shape-studio",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Standalone styled QR code renderer (qr-code-styling compatible API, no peer dependencies) with 21 extra QR dot shapes, 15 new finder (eye) shapes, a shape registry and scannability checks. Every shape scan-tested.",
   "keywords": [
     "qr",
