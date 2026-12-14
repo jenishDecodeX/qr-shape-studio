@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-14)
+
+- **Changed default:** `dotsOptions.squareAlignmentPatterns` is now `false`. With a custom dot shape, the 5×5 alignment patterns (QR version 2+) are drawn in that shape like every other module instead of as a solid square. ZXing reads every shape this way; the strict jsQR decoder misses some, so pass `squareAlignmentPatterns: true` to get the old square patterns back.
+
 ## 0.2.0 (2026-12-08)
 
 - **No dependencies:** `qr-code-styling` (peer) and `qrcode-generator` are no longer installed. Both are now built in under `src/engine`, MIT: qr-code-styling 1.9.2 with local types in place of its `jsdom`/`canvas` type imports, and qrcode-generator 1.4.4 with an ES module export in place of its UMD wrapper. Install with `npm install qr-shape-studio` alone.

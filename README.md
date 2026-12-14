@@ -122,7 +122,7 @@ Frame and centre are chosen independently, with one exception: the `diamond` fra
 | Your own shapes | ✗ | ✅ `registerShape()` |
 | List available shapes | ✗ | ✅ `getAvailableShapes()` |
 | Shape size inside a module | ✗ | ✅ `dotsOptions.scale` |
-| Alignment patterns kept square for reliable scans | ✗ | ✅ on by default |
+| Alignment patterns drawn in the dot shape, or kept square for strict decoders | ✗ | ✅ shape by default, square opt-in |
 | Scannability check (contrast, quiet zone, logo, shapes) | ✗ | ✅ `getScannability()` |
 | Emoji / CJK text (characters above U+00FF) | corrupted | ✅ encoded as UTF-8 |
 | Colours, gradients, logo, round QR, margins | ✅ | ✅ (same code) |
@@ -158,7 +158,7 @@ Added by qr-shape-studio:
 | Option | Default | Notes |
 |---|---|---|
 | `dotsOptions.scale` | `1` | Size of a custom shape inside its module, 0.5–1. Lower adds space between modules and lowers contrast. |
-| `dotsOptions.squareAlignmentPatterns` | `true` | Draws the 5×5 alignment patterns (QR version 2+) as plain squares when a custom dot shape is used. Scanners rely on them; switching this off made the strict jsQR decoder fail 14 of the 21 shapes. |
+| `dotsOptions.squareAlignmentPatterns` | `false` | `true` draws the 5×5 alignment patterns (QR version 2+) as plain squares when a custom dot shape is used. By default they take the dot shape like every other module: ZXing (phone scanner apps) reads every shape that way, but the strict jsQR decoder fails 14 of the 21 shapes, so turn this on if your users scan with jsQR. |
 
 When the dots use a new shape and the frame/centre `type` is unset, the finders use `square` (qr-code-styling would repeat the dot shape there, which hurts scanning).
 
@@ -307,7 +307,7 @@ Problems the scan tests found, now fixed:
 
 | Problem | Fix |
 |---|---|
-| Alignment patterns stopped looking like alignment patterns, and jsQR failed 14 of 21 shapes | Alignment patterns stay square (default) → 21/21 |
+| Alignment patterns stopped looking like alignment patterns, and jsQR failed 14 of 21 shapes | `squareAlignmentPatterns: true` keeps them square → 21/21 in jsQR (ZXing reads all 21 either way) |
 | Frames narrower or wider than 7 modules broke scanners' module-size estimate | Every frame is exactly 7×7 through its centre |
 | Thin diamond centre was hard to detect | Larger centre tips |
 | Text with characters above U+00FF was corrupted by qr-code-styling's encoder | Encoded as UTF-8 (Latin-1 text unchanged) |

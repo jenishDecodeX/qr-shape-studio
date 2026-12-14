@@ -34,7 +34,8 @@ export interface DotsOptions extends Paint {
   scale?: number;
   /**
    * qr-shape-studio: draw the 5×5 alignment patterns (QR version 2+) as plain squares when a custom shape
-   * is used, so decoders can still find them. Default true.
+   * is used. Default false: they take the dot shape like every other module (ZXing and phone cameras read
+   * them; the strict jsQR decoder misses some shapes, so set true if you scan with jsQR).
    */
   squareAlignmentPatterns?: boolean;
 }

@@ -123,7 +123,8 @@ export function compose(svg: SVGElement, options: Options, plan: ComposePlan): v
   if (plan.dots.shape) {
     const topRight = squares[1];
     const count = Math.round((topRight.x - topLeft.x) / dotSize) + 7;
-    const keepSquare = options.dotsOptions?.squareAlignmentPatterns === false ? new Set<string>() : alignmentModules(count);
+    // Alignment patterns take the dot shape like every other module, unless the caller asks for plain squares.
+    const keepSquare = options.dotsOptions?.squareAlignmentPatterns === true ? alignmentModules(count) : new Set<string>();
     drawDots(doc, dots.clip, dotsClip, plan.dots.shape, topLeft.x, topLeft.y, dotSize, options.dotsOptions?.scale, keepSquare);
   } else {
     moveChildren(dots.clip, dotsClip);
@@ -207,7 +208,7 @@ function drawDots(
     const x = originX + col * dotSize;
     const y = originY + row * dotSize;
     if (keepSquare.has(`${col},${row}`)) {
-      // Alignment patterns stay square: decoders locate them to correct perspective.
+      // squareAlignmentPatterns: true keeps them square for strict decoders such as jsQR.
       const square = doc.createElementNS(SVG_NS, "rect");
       square.setAttribute("x", String(x));
       square.setAttribute("y", String(y));

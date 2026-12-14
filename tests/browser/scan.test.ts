@@ -47,7 +47,7 @@ function markdownReport(all: Row[]): string {
   const groups: Record<string, string> = {
     dots: "Dot shapes: short URL, ECL M, 360 px",
     "dots-dense": "Dot shapes: long URL, ECL Q, 300 px (dense)",
-    "dots-no-align-protect": "Dot shapes with `squareAlignmentPatterns: false` (for comparison)",
+    "dots-align-square": "Dot shapes with `squareAlignmentPatterns: true` (for comparison)",
     finder: "Finder frame + centre pairs (square dots)",
     "finder-coloured": "Finder frames with their own colour",
     "finder-unsupported": "Unsupported finder pairs (flagged as risky by analyzeScannability)",
@@ -92,9 +92,9 @@ describe("dot shapes (standard + custom)", () => {
     it(`${type}: short URL, ECL M, 360px`, async () => {
       check(await scan("dots", type, { ...base, data: SHORT_URL, dotsOptions: { type, color: "#111827" } }));
     });
-    it(`${type}: alignment patterns drawn with the shape too`, async () => {
-      // Recorded only: shows what squareAlignmentPatterns buys.
-      await scan("dots-no-align-protect", type, { ...base, data: SHORT_URL, dotsOptions: { type, squareAlignmentPatterns: false } });
+    it(`${type}: alignment patterns kept square`, async () => {
+      // Recorded only: shows what squareAlignmentPatterns: true buys (mainly jsQR).
+      await scan("dots-align-square", type, { ...base, data: SHORT_URL, dotsOptions: { type, squareAlignmentPatterns: true } });
     });
     it(`${type}: long URL, ECL Q, 300px (dense)`, async () => {
       check(
